@@ -101,9 +101,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .techs code{font-family:var(--f-mono);font-size:.75rem;color:var(--tx);background:#161A19;border:1px solid var(--line);padding:.08rem .45rem;border-radius:999px;flex:none}
 .chain{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:.45rem}
 .chain li{display:flex;align-items:center}
-.chain li+li::before{content:"";width:16px;height:1px;background:#3A4542;margin:0 .3rem}
-.step{font-size:.8125rem;color:var(--tx2);padding:.22rem .6rem;border-radius:7px;border:1px solid #26302D;background:#101413;white-space:nowrap}
-.step code{font-family:var(--f-mono);font-size:.72rem;color:var(--tx3);margin-left:.3rem}
+.chain li+li::before{content:"";width:12px;height:1px;background:#3A4542;margin:0 .2rem}
+.step{font-size:.78rem;color:var(--tx2);padding:.22rem .55rem;border-radius:7px;border:1px solid #26302D;background:#101413;white-space:nowrap}
+.step code{font-family:var(--f-mono);font-size:.7rem;color:var(--tx3);margin-left:.28rem}
 .step.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
 .step.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
 .step.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
@@ -286,32 +286,32 @@ footer .wrap{padding-block:1.3rem 1.8rem;display:flex;flex-wrap:wrap;justify-con
       <ul class="reports">
         <li class="report">
           <span class="rid">01</span>
-          <div><h3>Web shell deployment via PEAR (RedTail botnet)</h3><p class="src">SIEM · QRadar / Splunk</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Initial access <code>T1190</code></span></li><li><span class="step">Execution <code>T1059.004</code></span></li><li><span class="step">Tool transfer <code>T1105</code></span></li><li><span class="step bad" title="Attack succeeded here">Persistence <code>T1505.003</code></span></li></ol></div>
+          <div><h3>Web shell deployment via PEAR (RedTail botnet)</h3><p class="src">SIEM · QRadar / Splunk</p><ol class="chain" aria-label="Attack chain"><li><span class="step">PHP-CGI injection <code>T1190</code></span></li><li><span class="step">pearcmd injection <code>T1059.004</code></span></li><li><span class="step">Drop /tmp/index1.php <code>T1105</code></span></li><li><span class="step bad" title="Attack succeeded here">Web shell live <code>T1505.003</code></span></li></ol></div>
           <div class="rend"><span class="out out-bad">Compromise confirmed</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/Web_Shell_Deployment_via_PEAR_Injection.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
         <li class="report">
           <span class="rid">02</span>
-          <div><h3>Multi-stage campaign: SQL injection and XSS</h3><p class="src">SIEM · WAF bypass analysis</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Reconnaissance <code>T1595</code></span></li><li><span class="step">Initial access <code>T1190</code></span></li><li><span class="step warn" title="Detected but not blocked">Execution <code>T1059.007</code></span></li></ol></div>
+          <div><h3>Multi-stage campaign: SQL injection and XSS</h3><p class="src">SIEM · WAF bypass analysis</p><ol class="chain" aria-label="Attack chain"><li><span class="step">SQLi probes on index.php <code>T1595</code></span></li><li><span class="step">XSS fuzzing /search.php <code>T1190</code></span></li><li><span class="step warn" title="Detected but not blocked">document.cookie reflected <code>T1059.007</code></span></li></ol></div>
           <div class="rend"><span class="out out-warn">Detection only</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/Multi-stage-SQLi-XSS-Analysis.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
         <li class="report">
           <span class="rid">03</span>
-          <div><h3>Linux infrastructure compromise and espionage</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Masquerading <code>T1036</code></span></li><li><span class="step">Execution <code>T1059.004</code></span></li><li><span class="step">C2 <code>T1071</code></span></li><li><span class="step bad" title="Attack succeeded here">Malware build <code>T1587.001</code></span></li></ol></div>
+          <div><h3>Linux infrastructure compromise and espionage</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Root shell over SSH <code>T1059.004</code></span></li><li><span class="step">curl as Googlebot <code>T1036</code></span></li><li><span class="step">C2 107.150.39.58 <code>T1071</code></span></li><li><span class="step bad" title="Attack succeeded here">Suricata built in /root <code>T1587.001</code></span></li></ol></div>
           <div class="rend"><span class="out out-bad">Full compromise</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/Linux_Infra_Compromise_and_Espionage.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
         <li class="report">
           <span class="rid">04</span>
-          <div><h3>Domain controller: defense evasion and full compromise attempt</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Defense evasion <code>T1562.001</code></span></li><li><span class="step">Persistence <code>T1053.005</code></span></li><li><span class="step">Discovery <code>T1069.002</code></span></li><li><span class="step ok" title="Stopped here">Credential dumping <code>T1003.002</code></span></li></ol></div>
+          <div><h3>Domain controller: defense evasion and full compromise attempt</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Defender logs off <code>T1562.001</code></span></li><li><span class="step">healthcheck.ps1 task <code>T1053.005</code></span></li><li><span class="step">Domain Admins enum <code>T1069.002</code></span></li><li><span class="step ok" title="Stopped here">reg save SAM <code>T1003.002</code></span></li></ol></div>
           <div class="rend"><span class="out out-ok">Contained &amp; blocked</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/Domain_Controller_Defense_Evasion%26Full_Compromise_Attempt.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
         <li class="report">
           <span class="rid">05</span>
-          <div><h3>SMB lateral movement and RemCom RAT deployment</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Defense evasion <code>T1562.001</code></span></li><li><span class="step">Credential access <code>T1555</code></span></li><li><span class="step ok" title="Stopped here">Lateral movement <code>T1021.002</code></span></li></ol></div>
+          <div><h3>SMB lateral movement and RemCom RAT deployment</h3><p class="src">EDR · CrowdStrike Falcon</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Rogue user adam <code>T1136.001</code></span></li><li><span class="step">Firefox creds dumped <code>T1555</code></span></li><li><span class="step">EDR hooks bypassed <code>T1562.001</code></span></li><li><span class="step ok" title="Stopped here">RemCom via SMB <code>T1021.002</code></span></li></ol></div>
           <div class="rend"><span class="out out-ok">Blocked</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/SMB-Lateral-Movement%26RemCom-RAT-Deployment.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
         <li class="report">
           <span class="rid">06</span>
-          <div><h3>AWS host compromise: SSH access to systemd persistence</h3><p class="src">EDR · Cloud</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Initial access <code>T1078</code></span></li><li><span class="step">Execution <code>T1059.004</code></span></li><li><span class="step">Tool transfer <code>T1105</code></span></li><li><span class="step bad" title="Attack succeeded here">Persistence <code>T1543.002</code></span></li></ol></div>
+          <div><h3>AWS host compromise: SSH access to systemd persistence</h3><p class="src">EDR · Cloud</p><ol class="chain" aria-label="Attack chain"><li><span class="step">IAM login, no MFA <code>T1078</code></span></li><li><span class="step">sudo bash to root <code>T1059.004</code></span></li><li><span class="step">curl ss.sh | bash <code>T1105</code></span></li><li><span class="step bad" title="Attack succeeded here">silent-shell.service <code>T1543.002</code></span></li></ol></div>
           <div class="rend"><span class="out out-bad">Full compromise</span><a class="read" href="https://github.com/PurePootato/SOC-Incident-Reports/blob/main/SOC-AWS-Host-Compromise-Incident.pdf" target="_blank" rel="noopener">Read report →</a></div>
         </li>
       </ul>

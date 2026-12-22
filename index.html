@@ -232,6 +232,7 @@ footer .wrap{padding-block:1.3rem 1.8rem;display:flex;flex-wrap:wrap;justify-con
   <div class="wrap bar-in">
     <a class="brand" href="#top">Alexander Isoev</a>
     <nav aria-label="Sections">
+      <a href="#lab">Home lab</a>
       <a href="#investigations">Investigations</a>
       <a href="#experience">Experience</a>
       <a href="#method">Method</a>
@@ -271,6 +272,66 @@ footer .wrap{padding-block:1.3rem 1.8rem;display:flex;flex-wrap:wrap;justify-con
       <li><span class="num num-text">Cloud &amp; On&#8209;Prem</span><span class="lab">AWS &amp; Windows/Linux defense</span></li>
     </ul>
   </div>
+
+  <!-- SOC Home Lab block: goes right before <section id="investigations"> -->
+<style>
+  .lab-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:32px}
+  .lab-video{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#000}
+  .lab-video video{width:100%;height:100%;display:block}
+  .lab-play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+  .lab-play i{width:84px;height:84px;border-radius:50%;background:var(--mint);display:grid;place-items:center;transition:transform .15s}
+  .lab-play:hover i{transform:scale(1.08)}
+  .lab-play:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+  .lab-play svg{width:34px;height:34px;margin-left:5px;fill:var(--mint-ink)}
+  .lab-time{position:absolute;right:16px;bottom:16px;padding:3px 9px;border-radius:6px;background:rgba(0,0,0,.75);font:500 14px var(--f-mono);color:var(--tx)}
+  .lab-facts{list-style:none;margin:0 0 24px;padding:0}
+  .lab-facts li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--tx2)}
+  .lab-facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1.2;color:var(--tx)}
+  .lab-report{margin-top:28px}
+  @media (max-width:860px){.lab-grid{grid-template-columns:1fr;gap:22px}.lab-play i{width:64px;height:64px}.lab-play svg{width:26px;height:26px}}
+  @media (prefers-reduced-motion:reduce){.lab-play i{transition:none}}
+</style>
+<section class="section" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Home lab</p>
+        <h2>One attack, detected and contained</h2>
+        <p>I built a SOC lab at home and ran a full attack chain against it. The video shows the attack, the Wazuh alerts, my decision and the isolated host.</p>
+      </div>
+      <a class="all-link" href="https://github.com/PurePootato/soc-home-lab" target="_blank" rel="noopener">Project on GitHub →</a>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-video">
+        <video id="lab-v" preload="none" playsinline poster="soc-home-lab-poster.jpg" src="soc-home-lab.mp4"></video>
+        <button class="lab-play" id="lab-p" type="button" aria-label="Play the SOC Home Lab video, 2 minutes 32 seconds">
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i>
+          <span class="lab-time">2:32</span>
+        </button>
+      </div>
+      <ul class="lab-facts">
+        <li><b>64.5 s</b>from alert to isolated host</li>
+        <li><b>9 techniques</b>mapped to MITRE ATT&amp;CK</li>
+        <li><b>Decoy AWS key</b>its use opened a P1 ticket</li>
+        <li><b>Wazuh · Sysmon · Tines</b>custom rules and SOAR playbooks</li>
+      </ul>
+    </div>
+    <ul class="reports lab-report">
+      <li class="report">
+        <span class="rid">Lab</span>
+        <div><h3>Multi-stage intrusion and stolen AWS key</h3><p class="src">SIEM + SOAR · Wazuh / Tines</p><ol class="chain" aria-label="Attack chain"><li><span class="step">Discovery <code>T1082</code></span></li><li><span class="step">Logon task <code>T1053.005</code></span></li><li><span class="step">Backdoor admin <code>T1136.001</code></span></li><li><span class="step warn" title="Detected but not blocked">AWS key used <code>T1078.004</code></span></li><li><span class="step ok" title="Stopped here">Host isolated</span></li></ol></div>
+        <div class="rend"><span class="out out-ok">Contained</span><a class="read" href="https://github.com/PurePootato/soc-home-lab/blob/main/reports/SOC-Home-Lab-Ticket.pdf" target="_blank" rel="noopener">Read report →</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+  document.getElementById('lab-p').addEventListener('click', function () {
+    var v = document.getElementById('lab-v');
+    this.hidden = true; this.style.display = 'none';
+    v.controls = true; v.play(); v.focus();
+  });
+</script>
 
   <section class="section" id="investigations">
     <div class="wrap">
